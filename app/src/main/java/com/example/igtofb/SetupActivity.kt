@@ -37,7 +37,7 @@ import java.io.File
 class SetupActivity : Activity() {
     private val client = OkHttpClient()
     private val cookiePickerCode = 401
-    private val metaAppId = "29784804094520273"
+    private val metaAppId = "YOUR_NUMERIC_APP_ID"
     private val fetchedPages = mutableListOf<Triple<String, String, String>>()
     private lateinit var pageIdInput: EditText
     private lateinit var pageTokenInput: EditText
@@ -164,14 +164,10 @@ class SetupActivity : Activity() {
         val fbCard = makeCard()
         fbCard.addView(cardTitle("১. Facebook অ্যাকাউন্ট ও পেজ সংযোগ"))
         fbCard.addView(styledButton("ব্রাউজারে Facebook লগইন করুন (OAuth)", "#1877F2") {
-            if (metaAppId == "YOUR_META_APP_ID" || metaAppId.isBlank()) {
-                statusText.text = "আগে SetupActivity.kt-এ আসল Meta App ID বসান"
-                return@styledButton
-            }
             val redirect = Uri.encode("https://github.io")
             val scope = Uri.encode("pages_show_list,pages_read_engagement,pages_manage_posts")
             val oauthUrl = "https://facebook.com" +
-    "?client_id=$metaAppId&redirect_uri=$redirect&scope=$scope&response_type=token"
+                "?client_id=$metaAppId&redirect_uri=$redirect&scope=$scope&response_type=token"
             val chromeIntent = Intent(Intent.ACTION_VIEW, Uri.parse(oauthUrl)).apply {
                 setPackage("com.android.chrome")
             }
@@ -356,7 +352,7 @@ class SetupActivity : Activity() {
         statusText.text = "পেজের তালিকা আনা হচ্ছে..."
         Thread {
             val url = "https://facebook.com" +
-    "?fields=id,name,access_token&access_token=${Uri.encode(token)}"
+                "?fields=id,name,access_token&access_token=${Uri.encode(token)}"
             val list = runCatching {
                 client.newCall(Request.Builder().url(url).build()).execute().use { res ->
                     if (!res.isSuccessful) return@use null
@@ -397,4 +393,3 @@ class SetupActivity : Activity() {
         }
     }
 }
-        
