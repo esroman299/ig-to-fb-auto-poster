@@ -111,7 +111,7 @@ class SetupActivity : Activity() {
             hint = "Groq AI API Key (gsk_...)"
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             setText(UserConfig.getGroqKey(this@SetupActivity))
-        }here
+        }
 val langCodes = arrayOf("bn", "en", "banglish")
         val langSpinner = Spinner(this).apply {
             adapter = ArrayAdapter(this@SetupActivity, android.R.layout.simple_spinner_dropdown_item, arrayOf("বাংলা", "English", "Banglish"))
