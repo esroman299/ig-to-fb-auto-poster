@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Automation Login</title>
+</head>
+<body style="background:#0B1120;color:#fff;font-family:sans-serif;text-align:center;padding:40px 20px;">
+  <h3>Facebook লগইন সম্পন্ন হয়েছে</h3>
+  <p>অ্যাপে ফিরে যাচ্ছে...</p>
+  <button id="copyBtn" style="padding:12px 20px;border:0;border-radius:10px;background:#2563EB;color:#fff;font-size:15px;">
+    লিংক কপি করুন
+  </button>
+  <script>
+    const fullUrl = window.location.href;
+    const hash = window.location.hash || "";
+    if (hash.includes("access_token=")) {
+      window.location.href = "igtofb://oauth" + hash;
+    }
+    document.getElementById("copyBtn").onclick = () => {
+      navigator.clipboard.writeText(fullUrl);
+      alert("কপি হয়েছে! এখন AI Automation অ্যাপে ফিরে যান।");
+    };
+  </script>
+</body>
+</html>
