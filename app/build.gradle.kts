@@ -15,6 +15,27 @@ android {
         versionName = "1.0.0"
     }
 
+    signingConfigs {
+        create("stable") {
+            val ksFile = rootProject.file("app/stable.jks")
+            if (ksFile.exists()) {
+                storeFile = ksFile
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            val stable = signingConfigs.getByName("stable")
+            if (stable.storeFile != null) {
+                signingConfig = stable
+            }
+        }
+    }
+
     packaging {
         jniLibs {
             useLegacyPackaging = true
