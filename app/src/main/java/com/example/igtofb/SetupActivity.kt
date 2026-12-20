@@ -164,10 +164,23 @@ class SetupActivity : Activity() {
         val fbCard = makeCard()
         fbCard.addView(cardTitle("১. Facebook অ্যাকাউন্ট ও পেজ সংযোগ"))
         fbCard.addView(styledButton("ব্রাউজারে Facebook লগইন করুন (OAuth)", "#1877F2") {
-            val redirect = Uri.encode("https://github.io")
-            val scope = Uri.encode("pages_show_list,pages_read_engagement,pages_manage_posts")
-            val oauthUrl = "https://facebook.com" +
-                "?client_id=$metaAppId&redirect_uri=$redirect&scope=$scope&response_type=token"
+            val redirect = Uri.Builder()
+                .scheme("https")
+                .authority("esroman299.github.io")
+                .appendEncodedPath("ig-to-fb-auto-poster/oauth.html")
+                .build()
+                .toString()
+            val scope = "pages_show_list,pages_read_engagement,pages_manage_posts"
+            val oauthUrl = Uri.Builder()
+                .scheme("https")
+                .authority("www." + "facebook.com")
+                .appendEncodedPath("v26.0/dialog/oauth")
+                .appendQueryParameter("client_id", metaAppId)
+                .appendQueryParameter("redirect_uri", redirect)
+                .appendQueryParameter("scope", scope)
+                .appendQueryParameter("response_type", "token")
+                .build()
+                .toString()
             val chromeIntent = Intent(Intent.ACTION_VIEW, Uri.parse(oauthUrl)).apply {
                 setPackage("com.android.chrome")
             }
@@ -351,8 +364,14 @@ class SetupActivity : Activity() {
         }
         statusText.text = "পেজের তালিকা আনা হচ্ছে..."
         Thread {
-            val url = "https://facebook.com" +
-                "?fields=id,name,access_token&access_token=${Uri.encode(token)}"
+            val url = Uri.Builder()
+                .scheme("https")
+                .authority("graph." + "facebook.com")
+                .appendEncodedPath("v26.0/me/accounts")
+                .appendQueryParameter("fields", "id,name,access_token")
+                .appendQueryParameter("access_token", token)
+                .build()
+                .toString()
             val list = runCatching {
                 client.newCall(Request.Builder().url(url).build()).execute().use { res ->
                     if (!res.isSuccessful) return@use null
