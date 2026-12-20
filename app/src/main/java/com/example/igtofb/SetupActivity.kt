@@ -37,7 +37,7 @@ import java.io.File
 class SetupActivity : Activity() {
     private val client = OkHttpClient()
     private val cookiePickerCode = 401
-    private val metaAppId = "YOUR_NUMERIC_APP_ID"
+    private val metaAppId = "29784804094520273"
     private val fetchedPages = mutableListOf<Triple<String, String, String>>()
     private lateinit var pageIdInput: EditText
     private lateinit var pageTokenInput: EditText
