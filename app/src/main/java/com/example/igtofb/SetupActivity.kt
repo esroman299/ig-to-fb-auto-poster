@@ -171,7 +171,7 @@ class SetupActivity : Activity() {
             val redirect = Uri.encode("igtofb://oauth")
             val scope = Uri.encode("pages_show_list,pages_read_engagement,pages_manage_posts")
             val oauthUrl = "https://facebook.com" +
-                "?client_id=$metaAppId&redirect_uri=$redirect&scope=$scope&response_type=token"
+    "?client_id=$metaAppId&redirect_uri=$redirect&scope=$scope&response_type=token"
             val chromeIntent = Intent(Intent.ACTION_VIEW, Uri.parse(oauthUrl)).apply {
                 setPackage("com.android.chrome")
             }
@@ -356,7 +356,7 @@ class SetupActivity : Activity() {
         statusText.text = "পেজের তালিকা আনা হচ্ছে..."
         Thread {
             val url = "https://facebook.com" +
-                "?fields=id,name,access_token&access_token=${Uri.encode(token)}"
+    "?fields=id,name,access_token&access_token=${Uri.encode(token)}"
             val list = runCatching {
                 client.newCall(Request.Builder().url(url).build()).execute().use { res ->
                     if (!res.isSuccessful) return@use null
