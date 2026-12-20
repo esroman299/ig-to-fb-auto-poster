@@ -168,7 +168,7 @@ class SetupActivity : Activity() {
                 statusText.text = "আগে SetupActivity.kt-এ আসল Meta App ID বসান"
                 return@styledButton
             }
-            val redirect = Uri.encode("igtofb://oauth")
+            val redirect = Uri.encode("https://github.io")
             val scope = Uri.encode("pages_show_list,pages_read_engagement,pages_manage_posts")
             val oauthUrl = "https://facebook.com" +
     "?client_id=$metaAppId&redirect_uri=$redirect&scope=$scope&response_type=token"
